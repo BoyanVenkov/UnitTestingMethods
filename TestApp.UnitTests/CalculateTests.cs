@@ -20,6 +20,13 @@ public class CalculateTests
     [Test]
     public void Test_Subtraction()
     {
-        // TODO: Write your test here...
+        // Arrange
+        Calculate calculator = new();
+
+        // Act
+        int actual = calculator.Subtraction(5, 2);
+
+        // Assert
+        Assert.AreEqual(3, actual, "Substraction did not work properly.");
     }
 }

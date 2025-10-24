@@ -1,24 +1,37 @@
-﻿using NUnit.Framework;
+﻿using System;
+using System.Text;
 
-namespace TestApp.UnitTests;
-
-public class TriangleTests
+namespace TestApp
 {
-    [Test]
-    public void Test_Triangle_OutputMatchesExpected_Size0()
+    public class Triangle
     {
-        // TODO: Write your test here...
-    }
+        public string PrintTriangle(int size)
+        {
+            StringBuilder sb = new StringBuilder();
 
-    [Test]
-    public void Test_Triangle_OutputMatchesExpected_Size3()
-    {
-        // TODO: Write your test here...
-    }
+            for (int row = 1; row <= size; row++)
+            {
+                for (int col = 1; col <= row; col++)
+                {
+                    sb.Append(col);
+                    if (col < row)
+                        sb.Append(" ");
+                }
+                sb.Append(Environment.NewLine);
+            }
 
-    [Test]
-    public void Test_Triangle_OutputMatchesExpected_Size5()
-    {
-        // TODO: Write your test here...
+            for (int row = size - 1; row >= 1; row--)
+            {
+                for (int col = 1; col <= row; col++)
+                {
+                    sb.Append(col);
+                    if (col < row)
+                        sb.Append(" ");
+                }
+                sb.Append(Environment.NewLine);
+            }
+
+            return sb.ToString().TrimEnd();
+        }
     }
 }
