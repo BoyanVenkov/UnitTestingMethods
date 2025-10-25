@@ -1,37 +1,110 @@
 ﻿using System;
-using System.Text;
+using NUnit.Framework;
 
-namespace TestApp
+namespace TestApp.Tests;
+
+[TestFixture]
+public class TriangleTests
 {
-    public class Triangle
+    [Test]
+    public void Test_Size1_ReturnsCorrectTriangle()
     {
-        public string PrintTriangle(int size)
+        // Arrange
+        int size = 1;
+        string expected = "1";
+
+        // Act
+        string result = Triangle.PrintTriangle(size);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void Test_Size2_ReturnsCorrectTriangle()
+    {
+        // Arrange
+        int size = 2;
+        string expected = string.Join(Environment.NewLine, new[]
         {
-            StringBuilder sb = new StringBuilder();
+            "1",
+            "1 2",
+            "1"
+        });
 
-            for (int row = 1; row <= size; row++)
-            {
-                for (int col = 1; col <= row; col++)
-                {
-                    sb.Append(col);
-                    if (col < row)
-                        sb.Append(" ");
-                }
-                sb.Append(Environment.NewLine);
-            }
+        // Act
+        string result = Triangle.PrintTriangle(size);
 
-            for (int row = size - 1; row >= 1; row--)
-            {
-                for (int col = 1; col <= row; col++)
-                {
-                    sb.Append(col);
-                    if (col < row)
-                        sb.Append(" ");
-                }
-                sb.Append(Environment.NewLine);
-            }
+        // Assert
+        Assert.That(result, Is.EqualTo(expected));
+    }
 
-            return sb.ToString().TrimEnd();
-        }
+    [Test]
+    public void Test_Size3_ReturnsCorrectTriangle()
+    {
+        // Arrange
+        int size = 3;
+        string expected = string.Join(Environment.NewLine, new[]
+        {
+            "1",
+            "1 2",
+            "1 2 3",
+            "1 2",
+            "1"
+        });
+
+        // Act
+        string result = Triangle.PrintTriangle(size);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void Test_Size4_ReturnsCorrectTriangle()
+    {
+        // Arrange
+        int size = 4;
+        string expected = string.Join(Environment.NewLine, new[]
+        {
+            "1",
+            "1 2",
+            "1 2 3",
+            "1 2 3 4",
+            "1 2 3",
+            "1 2",
+            "1"
+        });
+
+        // Act
+        string result = Triangle.PrintTriangle(size);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(expected));
+    }
+
+    [Test]
+    public void Test_Size5_ReturnsCorrectTriangle()
+    {
+        // Arrange
+        int size = 5;
+        string expected = string.Join(Environment.NewLine, new[]
+        {
+            "1",
+            "1 2",
+            "1 2 3",
+            "1 2 3 4",
+            "1 2 3 4 5",
+            "1 2 3 4",
+            "1 2 3",
+            "1 2",
+            "1"
+        });
+
+        // Act
+        string result = Triangle.PrintTriangle(size);
+
+        // Assert
+        Assert.That(result, Is.EqualTo(expected));
     }
 }
